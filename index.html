@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Product Filter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <div class="container bg-white shadow-lg rounded-2xl p-8 max-w-xl w-full">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">🛍️ Product List</h2>
+
+    <div class="mb-6">
+      <label for="category" class="block text-gray-700 font-semibold mb-2">Filter by Category:</label>
+      <select id="category" class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none">
+        <option value="all">All</option>
+        <option value="clothing">Clothing</option>
+        <option value="electronics">Electronics</option>
+        <option value="books">Books</option>
+      </select>
+    </div>
+
+    <div id="product-list" class="space-y-3">
+      <div class="product p-4 border rounded-xl shadow-sm hover:shadow-md transition bg-gray-50 cursor-pointer" data-category="clothing">👕 T-Shirt</div>
+      <div class="product p-4 border rounded-xl shadow-sm hover:shadow-md transition bg-gray-50 cursor-pointer" data-category="clothing">👖 Jeans</div>
+      <div class="product p-4 border rounded-xl shadow-sm hover:shadow-md transition bg-gray-50 cursor-pointer" data-category="electronics">🎧 Headphones</div>
+      <div class="product p-4 border rounded-xl shadow-sm hover:shadow-md transition bg-gray-50 cursor-pointer" data-category="electronics">📱 Smartphone</div>
+      <div class="product p-4 border rounded-xl shadow-sm hover:shadow-md transition bg-gray-50 cursor-pointer" data-category="books">📖 Novel</div>
+      <div class="product p-4 border rounded-xl shadow-sm hover:shadow-md transition bg-gray-50 cursor-pointer" data-category="books">👩‍🍳 Cookbook</div>
+    </div>
+  </div>
+
+  <script>
+    const categoryDropdown = document.getElementById('category');
+    const products = document.querySelectorAll('.product');
+
+    categoryDropdown.addEventListener('change', function() {
+      const selectedCategory = this.value;
+
+      products.forEach(product => {
+        const productCategory = product.getAttribute('data-category');
+
+        if (selectedCategory === 'all' || productCategory === selectedCategory) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
